@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>玖如泰医药 · 医药流通数智化 AI 原型台</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2942'/%3E%3Cpath d='M9 16h14M16 9v14' stroke='%230E7C7B' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <title>玖如泰医药 · 医药流通数智化 AI 原型台（GSP 合规对齐版）</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2942'/%3E%3Cpath d='M9 16h14M16 9v14' stroke='%230E7C7B' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --navy: #0F2942;
@@ -61,6 +61,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     button, a, textarea {
@@ -68,7 +69,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 顶部主壳层 */
+    /* 顶部导航壳层 */
     .masthead {
       background: var(--navy);
       color: #FFFFFF;
@@ -118,7 +119,7 @@
 
     .brand-subtitle {
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.76);
+      color: rgba(255, 255, 255, 0.78);
       margin-top: 2px;
     }
 
@@ -130,7 +131,7 @@
       border-radius: 10px;
       padding: 4px;
       gap: 4px;
-      width: 632px;
+      width: 644px;
       max-width: 100%;
     }
 
@@ -162,16 +163,10 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
     }
 
-    .seg-num {
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.72;
-      font-variant-numeric: tabular-nums;
-    }
-
+    .seg-num { font-size: 11px; font-weight: 700; opacity: 0.72; font-variant-numeric: tabular-nums; }
     .seg-btn.active .seg-num { color: var(--teal); opacity: 1; }
 
-    /* 主内容画布 */
+    /* 主画布 */
     .main-wrap {
       max-width: 1280px;
       width: 100%;
@@ -202,50 +197,34 @@
       flex-wrap: wrap;
     }
 
-    .scene-kicker {
-      font-size: 11.5px;
-      font-weight: 650;
-      letter-spacing: 0.04em;
-      color: var(--teal);
-      margin-bottom: 3px;
-    }
-
-    .scene-title {
-      font-size: 19px;
-      font-weight: 650;
-      color: var(--navy);
-      line-height: 1.3;
-    }
-
-    .scene-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      max-width: 740px;
-    }
+    .scene-kicker { font-size: 11.5px; font-weight: 650; letter-spacing: 0.04em; color: var(--teal); margin-bottom: 3px; }
+    .scene-title { font-size: 19px; font-weight: 650; color: var(--navy); line-height: 1.3; }
+    .scene-desc { font-size: 13px; color: var(--text-muted); margin-top: 4px; max-width: 760px; }
 
     .kpi-strip { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .kpi-pill {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 14px;
-      min-width: 128px;
-    }
-
+    .kpi-pill { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; min-width: 128px; }
     .kpi-label { font-size: 11.5px; color: var(--text-muted); }
     .kpi-value { font-size: 16.5px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 2px; }
     .kpi-value.teal { color: var(--teal); }
     .kpi-value.amber { color: var(--amber); }
     .kpi-value.red { color: var(--red); }
 
-    /* 通用卡片与双栏 */
+    /* 关键防溢出规则：所有 Grid 子项必须 min-width: 0 */
     .split-grid {
       display: grid;
-      grid-template-columns: 350px minmax(0, 1fr);
+      grid-template-columns: 348px minmax(0, 1fr);
       gap: 16px;
       align-items: start;
+    }
+
+    .split-grid > *,
+    .doc-workspace > *,
+    .forecast-grid > *,
+    .collab-detail-grid > *,
+    .card,
+    .card-body,
+    .chart-card {
+      min-width: 0;
     }
 
     .card {
@@ -281,14 +260,7 @@
       white-space: nowrap;
     }
 
-    .status-tag::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
+    .status-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .status-amber { color: var(--amber); background: var(--amber-bg); border-color: var(--amber-border); }
     .status-green { color: var(--green); background: var(--green-bg); border-color: var(--green-border); }
     .status-red { color: var(--red); background: var(--red-bg); border-color: var(--red-border); }
@@ -312,15 +284,9 @@
     }
 
     .select-item:hover { border-color: var(--border-strong); background: #FFFFFF; }
-
-    .select-item.active {
-      background: #FFFFFF;
-      border-color: var(--navy);
-      box-shadow: 0 0 0 1px var(--navy), var(--shadow-sm);
-    }
-
+    .select-item.active { background: #FFFFFF; border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy), var(--shadow-sm); }
     .select-item-name { font-size: 13.5px; font-weight: 650; color: var(--navy); line-height: 1.4; }
-    .select-item-snippet { font-size: 12px; color: var(--text-secondary); line-height: 1.48; }
+    .select-item-snippet { font-size: 12px; color: var(--text-secondary); line-height: 1.48; word-break: break-word; }
     .select-item-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-muted); }
 
     /* 按钮 */
@@ -344,34 +310,44 @@
     }
 
     .btn:hover:not(:disabled) { background: var(--surface-subtle); border-color: var(--navy); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
     .btn-primary { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
     .btn-primary:hover:not(:disabled) { background: var(--navy-soft); border-color: var(--navy-soft); }
     .btn-teal { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
     .btn-teal:hover:not(:disabled) { background: var(--teal-dark); border-color: var(--teal-dark); }
+    .btn-danger { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+    .btn-danger:hover:not(:disabled) { background: #991B1B; border-color: #991B1B; }
     .btn-done { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
     /* 进度条 */
-    .progress-track {
-      height: 4px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-      margin: 10px 0;
-      display: none;
-    }
-
+    .progress-track { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 10px 0; display: none; }
     .progress-track.active { display: block; }
+    .progress-fill { height: 100%; width: 0%; background: var(--teal); transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--teal);
-      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    /* 原型 1：购货方资质前置条 + 询价框 */
+    .buyer-gate-bar {
+      border-radius: 9px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      border: 1px solid var(--green-border);
+      background: var(--green-bg);
+      color: #064E3B;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* 原型 1：自由编辑询价框 + 商业配单表 */
+    .buyer-gate-bar.blocked {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: #7F1D1D;
+    }
+
     .inquiry-editor {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
@@ -402,15 +378,11 @@
       line-height: 1.55;
       padding: 9px 11px;
       resize: vertical;
-      min-height: 68px;
+      min-height: 66px;
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
-    .inquiry-textarea:focus {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 2px rgba(14, 124, 123, 0.12);
-    }
+    .inquiry-textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(14, 124, 123, 0.12); }
 
     .table-wrap {
       width: 100%;
@@ -418,15 +390,10 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #FFFFFF;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      min-width: 660px;
-    }
-
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
     .data-table th {
       background: var(--surface-subtle);
       color: var(--text-muted);
@@ -436,14 +403,7 @@
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-
-    .data-table td {
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-secondary);
-      vertical-align: top;
-    }
-
+    .data-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
     .data-table tr:last-child td { border-bottom: none; }
 
     .order-summary-bar {
@@ -473,21 +433,8 @@
       flex-wrap: wrap;
     }
 
-    .lock-steps {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .lock-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
+    .lock-steps { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: rgba(255, 255, 255, 0.88); }
+    .lock-pill { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); padding: 3px 9px; border-radius: 6px; }
 
     .cta-btn {
       background: #FFFFFF;
@@ -508,7 +455,23 @@
 
     .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
 
-    /* 原型 2：高仿真凭证 / UDI 视觉清点框 */
+    /* 原型 2：合规权限条 + UDI/追溯码双码视图 + 签批门禁 */
+    .gsp-perm-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
     .doc-workspace {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -553,7 +516,6 @@
       border-radius: 9px;
       padding: 12px;
       margin-bottom: 10px;
-      position: relative;
       border: 1px solid #1E293B;
     }
 
@@ -567,6 +529,11 @@
       background: rgba(14, 124, 123, 0.12);
     }
 
+    .udi-scan-frame.alert-frame {
+      border-color: #F87171;
+      background: rgba(185, 28, 28, 0.16);
+    }
+
     .doc-sheet-head {
       border-bottom: 1.5px solid var(--navy);
       padding-bottom: 8px;
@@ -578,125 +545,55 @@
     }
 
     .doc-kv-list { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
-
-    .doc-kv-row {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 1fr);
-      gap: 8px;
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .doc-kv-row.flag-red {
-      background: var(--red-bg);
-      border: 1px solid var(--red-border);
-      border-radius: 6px;
-      padding: 5px 7px;
-      margin: 2px 0;
-    }
-
+    .doc-kv-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+    .doc-kv-row.flag-red { background: var(--red-bg); border: 1px solid var(--red-border); border-radius: 6px; padding: 5px 7px; margin: 2px 0; }
     .doc-kv-key { color: var(--text-muted); }
-    .doc-kv-val { color: var(--text); font-weight: 500; word-break: break-all; }
+    .doc-kv-val { color: var(--text); font-weight: 500; word-break: break-word; }
 
-    .doc-seal-row {
-      margin-top: 10px;
-      padding-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
+    .doc-seal-row { margin-top: 10px; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-muted); }
+    .seal-stamp { width: 62px; height: 62px; border-radius: 50%; border: 2px solid rgba(185, 28, 28, 0.72); color: rgba(185, 28, 28, 0.85); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9.5px; font-weight: 700; line-height: 1.2; transform: rotate(-10deg); padding: 4px; flex-shrink: 0; }
+    .seal-missing { border: 1.5px dashed var(--red); color: var(--red); background: var(--red-bg); padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; }
 
-    .seal-stamp {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      border: 2px solid rgba(185, 28, 28, 0.72);
-      color: rgba(185, 28, 28, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 9.5px;
-      font-weight: 700;
-      line-height: 1.2;
-      transform: rotate(-10deg);
-      padding: 4px;
-      flex-shrink: 0;
-    }
-
-    .seal-missing {
-      border: 1.5px dashed var(--red);
-      color: var(--red);
-      background: var(--red-bg);
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .verify-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px;
-    }
-
+    .verify-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 15px; }
     .extract-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
     .extract-cell { background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
     .extract-cell.full { grid-column: 1 / -1; }
     .extract-label { font-size: 11px; color: var(--text-muted); }
     .extract-val { font-size: 12.5px; font-weight: 600; color: var(--navy); margin-top: 2px; word-break: break-word; }
 
-    .conclusion-banner {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      line-height: 1.55;
-    }
-
+    .conclusion-banner { margin-top: 10px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; }
     .conclusion-banner.amber { background: var(--amber-bg); border-color: var(--amber-border); color: #78350F; }
     .conclusion-banner.green { background: var(--green-bg); border-color: var(--green-border); color: #064E3B; }
     .conclusion-banner.red { background: var(--red-bg); border-color: var(--red-border); color: #7F1D1D; }
 
-    /* 原型 3：双图表 + 联动预警卡片 */
-    .forecast-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
+    .approval-gate {
+      margin-top: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 11px 13px;
     }
 
-    .chart-card {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .chart-head {
+    .approval-gate-head {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--navy);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
+    /* 原型 3：双图表联动 + FEFO 提示 */
+    .forecast-grid { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .chart-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; overflow: hidden; }
+    .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .chart-title { font-size: 13.5px; font-weight: 650; color: var(--navy); }
     .chart-legend { font-size: 11.5px; color: var(--text-muted); display: flex; gap: 12px; flex-wrap: wrap; }
 
-    .sku-pill-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
+    .sku-pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .sku-pill-btn {
       appearance: none;
       border: 1px solid var(--border);
@@ -708,58 +605,20 @@
       border-radius: 7px;
       cursor: pointer;
     }
-
-    .sku-pill-btn.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
+    .sku-pill-btn.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; font-weight: 600; }
 
     .alert-stack { display: flex; flex-direction: column; gap: 10px; }
-
-    .alert-sku-card {
-      width: 100%;
-      text-align: left;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      background: #FFFFFF;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
+    .alert-sku-card { width: 100%; text-align: left; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; background: #FFFFFF; cursor: pointer; transition: all 0.15s ease; }
     .alert-sku-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-xs); }
     .alert-sku-card.warn { border-left: 4px solid var(--amber); background: #FFFDF7; }
     .alert-sku-card.urgent { border-left: 4px solid var(--red); background: #FFFBFB; }
     .alert-sku-card.active { box-shadow: 0 0 0 1.5px var(--navy), var(--shadow-sm); }
-
     .alert-sku-title { font-size: 13.5px; font-weight: 650; color: var(--navy); margin-top: 6px; }
     .alert-sku-desc { font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5; }
 
-    /* 原型 4：三甲科室 RWR + 协同泳道 */
-    .dept-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .dept-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      min-height: 108px;
-    }
-
+    /* 原型 4：三甲科室 RWR */
+    .dept-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .dept-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; text-align: left; cursor: pointer; transition: all 0.15s ease; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 108px; }
     .dept-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .dept-card.active { border-color: var(--navy); background: #FFFFFF; box-shadow: 0 0 0 1px var(--navy), var(--shadow-sm); }
     .dept-tag { font-size: 11px; font-weight: 650; color: var(--teal); }
@@ -767,50 +626,14 @@
     .dept-sub { font-size: 12px; color: var(--text-muted); }
 
     .collab-detail-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; align-items: start; }
-
     .need-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .need-list li {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 13px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-    }
+    .need-list li { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; font-size: 12.5px; color: var(--text-secondary); display: flex; gap: 9px; align-items: flex-start; }
+    .need-bullet { width: 20px; height: 20px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    .need-bullet {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-size: 11px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .flow-lane {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .matrix-node {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      position: relative;
-    }
-
+    .flow-lane { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .matrix-node { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
     .matrix-node.lead { border-color: var(--navy); background: #F4F7FA; }
-    .matrix-role { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; }
+    .matrix-role { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .matrix-badge { font-size: 10.5px; color: var(--teal); background: var(--teal-soft); padding: 1px 6px; border-radius: 4px; }
     .matrix-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
 
@@ -820,50 +643,12 @@
     .rwr-step-title { font-size: 12.5px; font-weight: 650; color: var(--navy); margin-top: 2px; }
     .rwr-step-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
 
-    /* 顶部右上角极轻内联提示（不遮挡底部按钮与表格） */
-    .inline-notice {
-      position: fixed;
-      top: 74px;
-      right: 24px;
-      z-index: 60;
-      max-width: min(420px, calc(100vw - 28px));
-      pointer-events: none;
-    }
+    /* 轻量状态提示 */
+    .inline-notice { position: fixed; top: 72px; right: 24px; z-index: 60; max-width: min(440px, calc(100vw - 28px)); pointer-events: none; }
+    .notice-pill { background: var(--navy-deep); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 8px 22px rgba(10, 29, 48, 0.24); padding: 9px 14px; border-radius: 9px; font-size: 12.5px; display: flex; align-items: center; gap: 8px; animation: fadeSlide 0.18s ease-out; }
 
-    .notice-pill {
-      background: var(--navy-deep);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 8px 22px rgba(10, 29, 48, 0.24);
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: fadeSlide 0.18s ease-out;
-    }
-
-    /* 页脚 */
-    .eco-footer {
-      background: #FFFFFF;
-      border-top: 1px solid var(--border);
-      padding: 14px 24px;
-      margin-top: auto;
-    }
-
-    .eco-footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
+    .eco-footer { background: #FFFFFF; border-top: 1px solid var(--border); padding: 14px 24px; margin-top: auto; }
+    .eco-footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
     .eco-strong { color: var(--navy); font-weight: 600; }
 
     @media (max-width: 1040px) {
@@ -887,7 +672,7 @@
       .extract-grid, .dept-grid, .flow-lane, .rwr-steps { grid-template-columns: 1fr; }
       .doc-kv-row { grid-template-columns: 82px minmax(0, 1fr); }
       .btn-row .btn, .cta-btn { width: 100%; }
-      .inline-notice { top: 12px; right: 14px; left: 14px; }
+      .inline-notice { top: auto; bottom: 14px; right: 14px; left: 14px; }
       .eco-footer { padding: 14px; }
     }
   </style>
@@ -905,7 +690,7 @@
         </div>
         <div>
           <h1 class="brand-title">玖如泰医药 · 医药流通数智化 AI 原型台</h1>
-          <p class="brand-subtitle">B2B 智能配单锁客 · UDI 与 GSP 风控 · AI 补货护航现金流 · 三甲合规科研进院</p>
+          <p class="brand-subtitle">对齐药监 2026 追溯与 GSP 规范 · B2B 配单锁客 · 双码风控 · AI 补货 · 三甲 RWR 进院</p>
         </div>
       </div>
 
@@ -914,7 +699,7 @@
           <span class="seg-num">01</span><span>B2B 智能配单</span>
         </button>
         <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scene="scene-2">
-          <span class="seg-num">02</span><span>UDI 与 GSP 风控</span>
+          <span class="seg-num">02</span><span>追溯码与 GSP</span>
         </button>
         <button type="button" class="seg-btn" role="tab" aria-selected="false" data-scene="scene-3">
           <span class="seg-num">03</span><span>AI 补货预测</span>
@@ -934,7 +719,7 @@
         <div>
           <div class="scene-kicker">Prototype 01 · 对标九州通“九医诊所” + 国药新疆“捷医 AI+”</div>
           <h2 class="scene-title">医疗机构 B2B 智能配单与基层赋能锁客</h2>
-          <p class="scene-desc">直接粘贴或现场修改下游卫生院/医院采购群零散询价，AI 自动拆解品名、规格替代与包材数量，核对银川仓批号效期与挂网参考价后秒出响应报价单；叠加基层 AI 医生工作站，长期锁定下游机构药械合作。</p>
+          <p class="scene-desc">先强制核验下游购货单位《医疗机构执业许可证》及采购授权有效性（超范围/缺证禁止开单），再自动拆解询价、匹配银川仓批号效期与宁夏多码映射编码；叠加基层 AI 医生工作站，长期锁定下游机构药械合作。</p>
         </div>
         <div class="kpi-strip">
           <div class="kpi-pill">
@@ -942,7 +727,7 @@
             <div class="kpi-value teal">0.6 秒</div>
           </div>
           <div class="kpi-pill">
-            <div class="kpi-label">今日 AI 响应报价单</div>
+            <div class="kpi-label">今日合规响应报价</div>
             <div class="kpi-value" id="b2b-order-count">8 单</div>
           </div>
         </div>
@@ -952,7 +737,7 @@
         <div class="card">
           <div class="card-head">
             <h3 class="card-title">下游机构实时询价样本（3）</h3>
-            <span class="status-tag status-teal">支持现场改字</span>
+            <span class="status-tag status-teal">GSP 购货审核前置</span>
           </div>
           <div class="card-body">
             <div class="item-list" id="p1-inquiry-list"></div>
@@ -968,16 +753,19 @@
             <span class="status-tag" id="p1-status-badge">待解析</span>
           </div>
           <div class="card-body">
+            <!-- 下游购货单位 GSP 首营前置校验条 -->
+            <div class="buyer-gate-bar" id="p1-buyer-gate"></div>
+
             <div class="inquiry-editor">
               <div class="inquiry-label">
-                <span>下游机构微信/采购原始询价（可直接修改测试不同关键词，如“制氧机、抗原、氨氯地平、布地奈德、阿托伐他汀”）</span>
+                <span>下游机构微信/采购原始询价（可现场改字测试：制氧机、鼻氧管、抗原、氨氯地平、布地奈德、阿托伐他汀）</span>
                 <span id="p1-sender-meta"></span>
               </div>
               <textarea class="inquiry-textarea" id="p1-raw-input" aria-label="下游机构询价输入"></textarea>
             </div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-              <div style="font-size:12.5px;color:var(--text-muted);" id="p1-parse-hint">点击右侧按钮，自动完成目录匹配、件装换算、库存批号校验与挂网参考报价</div>
+              <div style="font-size:12.5px;color:var(--text-muted);" id="p1-parse-hint">通过购货方资质校验后，点击右侧按钮生成配单与多码映射清单</div>
               <button type="button" class="btn btn-primary" id="btn-run-p1">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/></svg>
                 <span>AI 智能解析并配单</span>
@@ -998,8 +786,8 @@
           <div style="font-size:15px;font-weight:650;">商业锁客闭环：用《宁夏乡镇卫生院 AI 医生工作站》锁定下游基层长期药械供应</div>
           <div class="lock-steps">
             <span class="lock-pill">1. 玖如泰零研发投入送工具进院</span>
-            <span class="lock-pill">2. 基层医生诊疗/慢病规范用起来</span>
-            <span class="lock-pill">3. 缺药/耗材消耗直连玖如泰 B2B 配单</span>
+            <span class="lock-pill">2. 基层医生诊疗规范用起来</span>
+            <span class="lock-pill">3. 缺药与耗材直连玖如泰合规配单</span>
           </div>
         </div>
         <a class="cta-btn" href="https://kaider22.github.io/ningxia-qiangji-demo/" target="_blank" rel="noopener noreferrer">
@@ -1009,31 +797,39 @@
       </div>
     </section>
 
-    <!-- ==================== 原型 2：药械 UDI 视觉清点 & GSP 事中风控 ==================== -->
-    <section id="scene-2" class="scene-panel" aria-label="药械 UDI 视觉清点与 GSP 事中风控">
+    <!-- ==================== 原型 2：药械双码追溯 & GSP 事中风控 ==================== -->
+    <section id="scene-2" class="scene-panel" aria-label="药械双码追溯与 GSP 事中风控">
       <div class="scene-header">
         <div>
-          <div class="scene-kicker">Prototype 02 · 对标九州通“骨科嫦娥” + 国药控股 AI 审单</div>
-          <h2 class="scene-title">药械 UDI 视觉清点 &amp; GSP 事中风控工作台</h2>
-          <p class="scene-desc">把仓储拍照清点 UDI、抗原冷链批签发核验与上游首营资质缺项拦截整合进统一事中风控台，实现主动合规、零疏漏常态化迎检与可调阅电子台账闭环。</p>
+          <div class="scene-kicker">Prototype 02 · 对标总局令第84号 + 新版器械 GSP + 2026 药品追溯码全量核对</div>
+          <h2 class="scene-title">药械 UDI / 药品追溯码核验 &amp; GSP 双签批风控台</h2>
+          <p class="scene-desc">严格对齐国家药监局与宁夏试点要求：入出库扫 UDI 与药品追溯码（异常码自动锁库）、电子首营签章同效核验，且 AI 仅作辅助初筛，放行与异常处置必须经质量负责人电子签批并留存不可篡改审计追踪。</p>
         </div>
         <div class="kpi-strip">
           <div class="kpi-pill">
-            <div class="kpi-label">UDI / 单据识别耗时</div>
+            <div class="kpi-label">双码 / 证照初筛</div>
             <div class="kpi-value teal">0.8 秒</div>
           </div>
           <div class="kpi-pill">
-            <div class="kpi-label">今日电子台账归档</div>
+            <div class="kpi-label">审计追踪台账数</div>
             <div class="kpi-value" id="gsp-ledger-count">14 份</div>
           </div>
         </div>
       </div>
 
+      <div class="gsp-perm-banner">
+        <div>
+          <strong style="color:var(--navy);">计算机系统权限隔离与审计规则：</strong>
+          当前登录角色为「质量管理部初筛」，AI 初筛结论不可越权放行；所有入库放行、异常追溯码解锁及缺陷首营退回，均需「质量负责人（执业药师）」二次电子签批留痕。
+        </div>
+        <span class="status-tag status-teal">总局令 84 号 · 电子签章同效</span>
+      </div>
+
       <div class="split-grid">
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title">待核验 UDI 与 GSP 场景（3）</h3>
-            <span class="status-tag status-teal">事中拦截</span>
+            <h3 class="card-title">双码与 GSP 事中风控队列（4）</h3>
+            <span class="status-tag status-teal">无码不收/不出</span>
           </div>
           <div class="card-body">
             <div class="item-list" id="gsp-doc-list"></div>
@@ -1042,15 +838,15 @@
 
         <div class="card">
           <div class="card-head">
-            <h3 class="card-title" id="gsp-active-heading">智能核验台</h3>
-            <span class="status-tag" id="gsp-active-badge">待核验</span>
+            <h3 class="card-title" id="gsp-active-heading">智能核验与质量签批台</h3>
+            <span class="status-tag" id="gsp-active-badge">待 AI 初筛</span>
           </div>
           <div class="card-body">
             <div class="doc-workspace">
               <div class="doc-sheet" id="gsp-doc-sheet">
                 <div id="doc-visual-top"></div>
                 <div class="doc-seal-row">
-                  <span id="doc-preview-note">支持仓库拍照 / 扫码 / 首营 PDF 直传</span>
+                  <span id="doc-preview-note">支持仓库拍照 / 追溯扫码 / 首营电子签章件</span>
                   <div id="doc-preview-seal"></div>
                 </div>
               </div>
@@ -1058,12 +854,12 @@
               <div class="verify-box">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
                   <div>
-                    <div style="font-size:13.5px;font-weight:650;color:var(--navy);">UDI / GSP 智能审单引擎</div>
-                    <div style="font-size:12px;color:var(--text-muted);" id="verify-sub-hint">点击下方按钮启动自动核验</div>
+                    <div style="font-size:13.5px;font-weight:650;color:var(--navy);">AI 辅助初筛 + 质量负责人双签批</div>
+                    <div style="font-size:12px;color:var(--text-muted);" id="verify-sub-hint">点击「AI 辅助初筛」启动规则校验</div>
                   </div>
                   <button type="button" class="btn btn-primary" id="btn-run-verify">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/></svg>
-                    <span>一键智能核验</span>
+                    <span>AI 辅助初筛</span>
                   </button>
                 </div>
 
@@ -1078,22 +874,23 @@
         </div>
       </div>
 
-      <!-- GSP 实时电子台账表 -->
+      <!-- GSP 实时电子台账与审计追踪表 -->
       <div class="card" style="margin-top:16px;">
         <div class="card-head">
-          <h3 class="card-title">今日 GSP 电子台账实时归档记录</h3>
-          <span style="font-size:12px;color:var(--text-muted);" id="ledger-summary-hint">点击上方任意单据「归档 GSP 台账」将实时追加至此列表</span>
+          <h3 class="card-title">GSP 电子台账与计算机系统审计追踪日志（不可篡改）</h3>
+          <span style="font-size:12px;color:var(--text-muted);">实时记录：初筛人、质量负责人签批动作、追溯码/UDI 编码及放行/锁库状态</span>
         </div>
         <div class="card-body" style="padding:0;">
           <div class="table-wrap" style="border:none;border-radius:0 0 14px 14px;">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>归档编号</th>
-                  <th>归档时间</th>
+                  <th>审计流水号</th>
+                  <th>时间戳</th>
                   <th>核验项目 / 品名</th>
-                  <th>核心证号 / UDI</th>
-                  <th>风控结论</th>
+                  <th>追溯码 / UDI / 证号</th>
+                  <th>签批角色（权限隔离）</th>
+                  <th>风控处置结论</th>
                 </tr>
               </thead>
               <tbody id="gsp-ledger-tbody"></tbody>
@@ -1107,9 +904,9 @@
     <section id="scene-3" class="scene-panel" aria-label="AI 补货预测与近效期现金流护航">
       <div class="scene-header">
         <div>
-          <div class="scene-kicker">Prototype 03 · 对标国药新疆“供应链补货 Agent”</div>
+          <div class="scene-kicker">Prototype 03 · 对标国药新疆“供应链补货 Agent” + GSP 近效期红线控制</div>
           <h2 class="scene-title">AI 补货预测与近效期现金流护航</h2>
-          <p class="scene-desc">结合宁夏季节性门诊节奏，预测未来 30 天医院需求与当前在库水位差距，点击任意品规即可查看 30 天库存消耗推演折线与安全库存警戒点，一键输出调拨和急补清单。</p>
+          <p class="scene-desc">提前 30 天预测宁夏医院季节性需求与库存水位差，严格嵌入 GSP 先进先出（FEFO）及近效期禁发医疗机构锁库规则，在合规红线前提前调拨消化滞销品并防止高周转刚需断货。</p>
         </div>
         <div class="kpi-strip">
           <div class="kpi-pill">
@@ -1171,7 +968,7 @@
         <div class="card">
           <div class="card-head">
             <h3 class="card-title">现金流护航预警品种（点击联动左侧曲线）</h3>
-            <span class="status-tag status-amber">优先处置</span>
+            <span class="status-tag status-amber">FEFO 效期管控</span>
           </div>
           <div class="card-body">
             <div class="alert-stack" id="alert-sku-stack"></div>
@@ -1186,7 +983,7 @@
         <div>
           <div class="scene-kicker">Prototype 04 · 玖如泰独家差异化王牌（零库存垫资 · 高毛利协同）</div>
           <h2 class="scene-title">宁夏三甲医院“合规科研与 RWR”高端进院抓手</h2>
-          <p class="scene-desc">依托每日互动（300766.SZ）· 全诊通 · 银川贝昂得医学检验实验室（ISO 15189 · CNAS MT1335），用专病数据库、检验互认质控与真实世界研究（RWR）帮三甲科主任产出成果，助力玖如泰避开纯价格战。</p>
+          <p class="scene-desc">依托每日互动（300766.SZ）· 全诊通 · 银川贝昂得医学检验实验室（ISO 15189 · CNAS MT1335），以合规伦理前置备案、检验互认质控及真实世界研究（RWR）赋能三甲科主任，帮助玖如泰避开纯价格战。</p>
         </div>
         <div class="kpi-strip">
           <div class="kpi-pill">
@@ -1222,7 +1019,7 @@
         <div class="card">
           <div class="card-head">
             <h3 class="card-title">四方协同分工与 RWR 学术增值路径</h3>
-            <span class="status-tag status-green">零研发投入 · 合规落地</span>
+            <span class="status-tag status-green">伦理前置 · 合规落地</span>
           </div>
           <div class="card-body">
             <div class="flow-lane" id="dept-collab-matrix"></div>
@@ -1244,7 +1041,7 @@
   <footer class="eco-footer">
     <div class="eco-footer-inner">
       <div><span class="eco-strong">联合生态支撑：</span>每日互动（300766.SZ）· 全诊通 · 银川贝昂得医学检验实验室（ISO 15189 · CNAS MT1335）</div>
-      <div>宁夏玖如泰医药数智化协同原型台 · 仅作现场业务推演演示</div>
+      <div>宁夏玖如泰医药数智化协同原型台 · 对齐药品与器械 GSP 业务流</div>
     </div>
   </footer>
 
@@ -1254,104 +1051,90 @@
     (function () {
       'use strict';
 
-      /* ================= 医药商业标准参考 SKU 目录（用于原型 1 智能解析） ================= */
+      /* ================= 医药商业标准参考 SKU 目录（含宁夏多码映射与追溯要求） ================= */
       const SKU_CATALOG = [
         {
           keywords: ['制氧机', '氧疗', '5L'],
-          reqLabel: '5L 医用制氧机',
           match: '医用分子筛制氧机（5L 临床/居家双模）',
-          mfr: '鱼跃 / 康尚医疗（合规二类械）',
-          pack: '1 台/箱',
+          mfr: '鱼跃 / 康尚医疗（二类械）',
+          nxCode: '宁夏医保耗材码 C140801204 · UDI 映射就绪',
           defaultQty: 4,
           unit: '台',
           price: 2680,
           stock: '银川仓 26 台现货',
-          batch: '批号 ZYJ-261108 · 效期至 2028-06',
-          compliance: '电子注册证 + 逐台质检报告随货',
+          traceRule: '出库必扫 UDI-DI/PI 序列号上传流向',
           status: 'green'
         },
         {
           keywords: ['鼻氧管', '湿化瓶', '管路', '耗材'],
-          reqLabel: '吸氧耗材 / 湿化套件',
           match: '一次性使用鼻氧管及湿化瓶通用套件',
           mfr: '威高 / 亚都医用耗材',
-          pack: '20 套/中箱',
+          nxCode: 'SPD 货位码 NX-HC-092 · 二类耗材',
           defaultQty: 20,
           unit: '套',
           price: 18,
           stock: '银川仓 480 套现货',
-          batch: '批号 HC-261015 · 效期至 2028-10',
-          compliance: '自动绑定制氧机通用接口编码',
+          traceRule: '带 UDI 批号出库随货关联',
           status: 'green'
         },
         {
           keywords: ['抗原', '甲流', '三联', '试剂'],
-          reqLabel: '呼吸道多联抗原试剂',
           match: '甲/乙型流感及新冠三联抗原检测试剂盒',
-          mfr: '万孚 / 诺唯赞生物',
-          pack: '20 人份/盒',
+          mfr: '万孚 / 诺唯赞生物（20人份/盒）',
+          nxCode: '体外诊断三类 · 2–8℃ 冷链追溯',
           defaultQty: 30,
           unit: '盒',
           price: 165,
-          stock: '2–8℃ 冷链仓 140 盒',
-          batch: '批号 AG-261202 · 效期至 2028-11',
-          compliance: '附批签发药检单 + 全程温控编号',
+          stock: '冷链仓 140 盒',
+          traceRule: '冷链温控记录 + UDI-PI 随货同行',
           status: 'green'
         },
         {
           keywords: ['氨氯地平', '降压', '替代'],
-          reqLabel: '氨氯地平（规格替代）',
           match: '苯磺酸氨氯地平片（5mg×28片/盒）',
-          mfr: '辉瑞 / 扬子江药业（过评品规）',
-          pack: '28 片/盒（整件 200 盒）',
+          mfr: '辉瑞 / 扬子江药业（集采过评）',
+          nxCode: '国家医保码 X-C08CA01 · 整倍替代14片装',
           defaultQty: 15,
           unit: '盒',
           price: 24.5,
-          stock: '银川仓 540 盒充足',
-          batch: '批号 MB-261119 · 效期至 2028-09',
-          compliance: '同通用名过评品规整倍替代 14 片装',
+          stock: '银川仓 540 盒',
+          traceRule: '出库必扫 20 位药品追溯码传下游',
           status: 'amber'
         },
         {
           keywords: ['布地奈德', '雾化', '吸入'],
-          reqLabel: '布地奈德雾化混悬液',
           match: '吸入用布地奈德混悬液（2ml:1mg×5支）',
           mfr: '阿斯利康 / 正大天晴',
-          pack: '5 支/盒',
+          nxCode: '国家医保码 X-R03BA02',
           defaultQty: 40,
           unit: '盒',
           price: 42,
-          stock: '银川仓 310 盒现货',
-          batch: '批号 BD-261104 · 效期至 2028-05',
-          compliance: '含雾化配套面罩关联推荐',
+          stock: '银川仓 310 盒',
+          traceRule: '出库全量扫描药品追溯码上传',
           status: 'green'
         },
         {
           keywords: ['阿托伐他汀', '调脂', '他汀'],
-          reqLabel: '阿托伐他汀钙片',
           match: '阿托伐他汀钙片（20mg×7片/盒）',
           mfr: '晖致 / 嘉林药业',
-          pack: '7 片/盒',
+          nxCode: '国家医保码 X-C10AA05 · 核对7片中标码',
           defaultQty: 20,
           unit: '盒',
           price: 19.8,
-          stock: '银川仓 390 盒充足',
-          batch: '批号 AT-261028 · 效期至 2028-07',
-          compliance: '提示核对现行中标 7 片装开票编码',
+          stock: '银川仓 390 盒',
+          traceRule: '出库全量扫描药品追溯码上传',
           status: 'amber'
         },
         {
           keywords: ['高流量', '呼吸管路'],
-          reqLabel: '高流量加热呼吸管路',
           match: '经鼻高流量湿化氧疗加热管路套件（成人）',
           mfr: '费雪派克 / 迈瑞配套',
-          pack: '10 套/箱',
+          nxCode: '宁夏医用耗材码 C140803119 · UDI 绑定',
           defaultQty: 15,
           unit: '套',
           price: 210,
-          stock: '银川仓 38 套现货',
-          batch: '批号 HF-261112 · 效期至 2029-01',
-          compliance: '已核对院内设备科准入编码一致',
+          stock: '银川仓 38 套',
+          traceRule: '带 UDI 序列号对接医院 SPD 入库',
           status: 'green'
         }
       ];
@@ -1360,91 +1143,124 @@
         {
           id: 'inq-1',
           title: '银川某中心卫生院急单询价',
-          tag: '急单配货 + 规格替代',
+          tag: '购货资质有效 · 含规格替代',
           statusType: 'teal',
-          sub: '制氧机 4 台 + 鼻氧管耗材 20 套 + 三联抗原 30 盒 + 氨氯地平替代规',
+          sub: '制氧机 4 台 + 鼻氧管 20 套 + 三联抗原 30 盒 + 氨氯地平替代规',
           senderMeta: '采购科 · 刚刚发来文字询价',
+          buyerLicense: '银川市金凤区某中心卫生院 · 《医疗机构执业许可证》有效至 2028-10 · 采购员授权在期',
           rawMsg: '急要 4 台 5L 医用制氧机，顺便配 20 套一次性湿化瓶和鼻氧管；三联抗原试剂盒再补 30 盒。另外我们之前用的氨氯地平 5mg×14片 缺货，麻烦看看有没有同通用名合规替代规，今天下午能发车吗？'
         },
         {
           id: 'inq-2',
           title: '石嘴山县域医共体集采补充单',
-          tag: '冷链试剂 + 雾化用药',
+          tag: '冷链资质就绪 · 药品追溯传码',
           statusType: 'green',
           sub: '多联抗原 50 盒冷链配送 + 吸入用布地奈德 40 盒 + 耗材',
           senderMeta: '药剂科 · 12 分钟前发来清单',
+          buyerLicense: '石嘴山某县域总医院 · 具备体外诊断冷链收货资质 · 电子首营档案已互认',
           rawMsg: '冬春呼吸道门诊量起来了，需加采 50 盒三联抗原试剂盒（必须冷链溯源），另配吸入用布地奈德混悬液 40 盒和配套鼻氧管湿化耗材 30 套，随货需要带电子首营章。'
         },
         {
           id: 'inq-3',
           title: '吴忠二级医院临床科室补库询价',
-          tag: '院内准入编码校验',
+          tag: '宁夏 UDI / 医保多码映射',
           statusType: 'amber',
           sub: '高流量氧疗管路 15 套 + 阿托伐他汀钙片 20 盒',
           senderMeta: '设备与药学联席组 · 25 分钟前',
+          buyerLicense: '吴忠市某二级公立医院 · 医疗机构资质与医院 SPD 编码接口已绑定',
           rawMsg: '呼吸与重症需要高流量湿化氧疗仪配套呼吸管路 15 套，心内科补 20 盒阿托伐他汀钙片。请核对一下院内招采编码是否一致，别开错票。'
         }
       ];
 
-      /* ================= 原型 2 数据：UDI & GSP 风控 ================= */
+      /* ================= 原型 2 数据：对齐药监 UDI / 药品追溯码 / 双签批 ================= */
       const GSP_DOCS = [
         {
           id: 'doc-udi',
-          title: '高值器械/制氧机 · UDI 拍照秒清点',
-          shortTag: 'UDI 秒核账实一致',
+          title: '高值器械/制氧机 · UDI 拍照清点与多码映射',
+          shortTag: 'UDI + 宁夏三码映射',
           statusType: 'green',
-          statusLabel: 'UDI 视觉清点通过',
+          statusLabel: 'AI 初筛通过 · 待质管放行',
           visualMode: 'udi',
+          codeType: 'udi',
           udiDi: '06971234560128',
           udiPi: '(17)280630(10)ZYJ261108(21)00419',
           previewRows: [
             ['设备品名', '医用分子筛制氧机（5L 静音临床型）', false],
-            ['视觉清点数量', '整托盘扫码识别 12 台（与指令单一致）', false],
-            ['注册证号', '苏械注准 20212080419（有效期内）', false],
-            ['批号 / 效期', 'ZYJ261108 · 2028-06-30', false]
+            ['宁夏多码映射', '医保 C140801204 ↔ 院内 SPD-0419', false],
+            ['注册证状态', '苏械注准 20212080419（有效期内）', false],
+            ['视觉清点数量', '整托盘扫码识别 12 台（账实一致）', false]
           ],
           sealState: 'valid',
           sealText: 'UDI 核验\n账实相符',
+          isRiskBlock: false,
           extracted: {
             regNo: '06971234560128（苏械注准 20212080419）',
             batchNo: 'ZYJ261108 · 序列号段 #0419–#0430',
-            expiry: '2028-06-30（效期充足 · 账实 100% 匹配）',
-            compliance: '拍照自动拆分 GS1/UDI-DI 与生产批号、序列号及效期，并与出库指令单逐台核对无误。',
-            action: '无需人工逐箱手抄序列号，直接过账并自动生成可追溯 UDI 电子台账。'
+            expiry: '2028-06-30 · 已映射宁夏医保/SPD 编码',
+            compliance: '拍照自动拆分 GS1/UDI-DI 与生产标识 PI，并与国家医疗器械唯一标识库及指令单逐台核对无误。',
+            action: '请质量负责人电子签批确认后过账入库，出库时自动将 UDI 流向传至下游医疗机构。'
+          }
+        },
+        {
+          id: 'doc-trace',
+          title: '慢病化药 · 药品追溯码入库核对（防回流锁库）',
+          shortTag: '检出重复异常码 · 红色锁库',
+          statusType: 'red',
+          statusLabel: '追溯码异常：疑似回流/重复码锁库',
+          visualMode: 'udi',
+          codeType: 'trace-alert',
+          udiDi: '81946200384719283741（20位药品追溯码）',
+          udiPi: '异常信号：该码已在区外零售药店有医保核销记录',
+          previewRows: [
+            ['药品品名', '苯磺酸氨氯地平片（5mg×28片/盒）', false],
+            ['整件核对情况', '整箱 200 盒，其中 199 盒上游流向正常', false],
+            ['异常追溯码拦截', '盒码 81946200384719283741 提示“重复/断链”', true],
+            ['系统强制动作', '触发《追溯异常管理》立即停止入库销售', true]
+          ],
+          sealState: 'missing',
+          sealText: '追溯码异常 · 暂停入库',
+          isRiskBlock: true,
+          extracted: {
+            regNo: '81946200384719283741（国药准字 H20193382）',
+            batchNo: '整箱 200 盒中检出 1 盒异常流向码',
+            expiry: '2028-09-15 · 异常码已隔离锁定',
+            compliance: '依据 2026 药品追溯码全量监管要求，入库索码核对发现 1 盒码段存在跨区域重复核销嫌疑，系统已自动锁库阻断。',
+            action: '严禁直接入库销售！须经质量负责人核实上游说明并签批处置意见（隔离退货并留存纠正预防记录）。'
           }
         },
         {
           id: 'doc-antigen',
-          title: '抗原试剂盒 · 批签发与药检单核验',
-          shortTag: '冷链 + 药检绿通放行',
+          title: '抗原试剂盒 · 批签发与 2–8℃ 冷链验收单',
+          shortTag: '冷链 + 电子签章同效',
           statusType: 'green',
-          statusLabel: '合规通过绿色放行',
+          statusLabel: 'AI 初筛通过 · 待质管放行',
           visualMode: 'report',
-          reportHead: '体外诊断试剂批签发及冷链验收单',
+          reportHead: '体外诊断试剂批签发及冷链温度闭环单',
           previewRows: [
             ['产品名称', '甲/乙流及新冠三联抗原检测试剂盒', false],
             ['注册证号', '国械注准 20233401126', false],
             ['批号 / 效期', 'AG-20261202 · 2028-11-30（余 709 天）', false],
-            ['检验与温控', '批签发合格率 100% · 全程 3.2℃–6.4℃', false]
+            ['冷链温度校验', '全程 3.2℃–6.4℃ · 无超温断链告警', false]
           ],
           sealState: 'valid',
-          sealText: '质量检验\n合格放行',
+          sealText: '电子签章\n合法同效',
+          isRiskBlock: false,
           extracted: {
             regNo: '国械注准 20233401126',
-            batchNo: 'AG-20261202（冷链温控达标）',
+            batchNo: 'AG-20261202（冷链温控全程达标）',
             expiry: '2028-11-30（剩余 709 天 · 状态优良）',
-            compliance: '注册证、批次检验单、冷链运输温控记录及生产企业印章四要素全部一致有效，符合 GSP 入库验收规范。',
-            action: '允许立即办理入库上架与下游配送放行，系统自动同步生成随货电子首营档案。'
+            compliance: '电子首营签章（符合总局令第 84 号同等法律效力）、批次检验单及冷链在途温度曲线全部闭合。',
+            action: '经质量负责人电子签批后允许上架放行，电子随货同行单自动生成。'
           }
         },
         {
           id: 'doc-chronic',
-          title: '上游首营资质包 · 事中拦截与临期预警',
-          shortTag: '缺签章拦截 + 22天临期',
+          title: '上游首营资质包 · 事中缺项拦截与临期预警',
+          shortTag: '缺质保签章 + 22天临期',
           statusType: 'red',
           statusLabel: '事中拦截：缺签章且授权临期',
           visualMode: 'audit',
-          reportHead: '上游首营企业资质包（事中自动比对）',
+          reportHead: '上游首营企业资质交换包（GSP 事中比对）',
           previewRows: [
             ['关联品类', '慢病降压/调脂化药及配套耗材', false],
             ['批准文号', '国药准字 H20193382 / H20203114', false],
@@ -1453,17 +1269,18 @@
           ],
           sealState: 'missing',
           sealText: '缺供货方质保协议红章',
+          isRiskBlock: true,
           extracted: {
             regNo: '国药准字 H20193382 / H20203114',
-            batchNo: 'MB-20261129（暂缓入库放行）',
-            expiry: '授权书剩余 22 天（低于 30 天阈值预警）',
-            compliance: '事中双项拦截：①《药品质量保证协议》未加盖供货企业公章及签字；② 区域授权委托书距到期不足 30 天。',
-            action: '系统自动暂停收货过账并生成补正清单，确保主动合规、零疏漏常态化迎检。'
+            batchNo: 'MB-20261129（系统锁定禁止收货）',
+            expiry: '授权书剩余 22 天（触发 30 天临期预警）',
+            compliance: '双项硬性拦截：①《药品质量保证协议》未加盖供货企业合法印章；② 区域销售授权书即将过期。',
+            action: '需质量负责人签批确认退回上游补正完整电子签章件后，方可重新进入首营审批流。'
           }
         }
       ];
 
-      /* ================= 原型 3 数据：6 品种库存与 30 天推演 ================= */
+      /* ================= 原型 3 数据 ================= */
       const FORECAST_SKUS = [
         {
           id: 'sku-antigen',
@@ -1487,7 +1304,7 @@
           safeLine: 60,
           flag: 'warn',
           tagLabel: '近效期滞销预警 01',
-          desc: '当前库存 260 套，30 天自然消耗仅 75 套，距效期剩余 78 天。建议打包随基层卫生院设备订单优先消化 180 套。',
+          desc: '当前库存 260 套，距效期剩余 78 天（未触及 60 天禁发锁库红线）。建议按 FEFO 原则优先随银川/石嘴山卫生院设备单打包消化 180 套。',
           curve: [260, 246, 232, 219, 206, 195, 185],
           dayLabels: ['今日', '+5天', '+10天', '+15天', '+20天', '+25天', '+30天']
         },
@@ -1500,7 +1317,7 @@
           safeLine: 90,
           flag: 'warn',
           tagLabel: '近效期滞销预警 02',
-          desc: '当前库存 420 支，本地单院消耗趋缓，距效期剩余 92 天。建议调拨 240 支至高周转县域检验科优先领用。',
+          desc: '当前库存 420 支，距效期剩余 92 天。建议在合法效期窗口内调拨 240 支至高周转县域医院检验科优先领用。',
           curve: [420, 396, 372, 350, 326, 305, 285],
           dayLabels: ['今日', '+5天', '+10天', '+15天', '+20天', '+25天', '+30天']
         },
@@ -1539,13 +1356,13 @@
           safeLine: 150,
           flag: 'normal',
           tagLabel: '健康周转品种',
-          desc: '当前库存 540 盒与 30 天需求 510 盒基本匹配，按常规月度集采计划按期滚动补库即可。',
+          desc: '当前库存 540 盒与 30 天需求 510 盒匹配度良好，按月度计划滚动补库并严格执行追溯码扫描即可。',
           curve: [540, 455, 370, 285, 200, 115, 30],
           dayLabels: ['今日', '+5天', '+10天', '+15天', '+20天', '+25天', '+30天']
         }
       ];
 
-      /* ================= 原型 4 数据：宁夏三甲科室 RWR ================= */
+      /* ================= 原型 4 数据 ================= */
       const DEPTS = [
         {
           id: 'dept-resp',
@@ -1565,9 +1382,9 @@
             { role: '银川贝昂得医学检验', badge: 'ISO 15189 质控', desc: '承接炎症因子、呼吸病原多联精准检验，输出 CNAS 互认的高质控检测指标。', lead: false },
             { role: '临床科研与方法学团队', badge: 'RWR 统计产出', desc: '负责专病队列方案设计、统计学评价与高水平临床学术成果输出。', lead: false }
           ],
-          rwrSubtitle: '以呼吸用药与氧疗干预 RWR 为抓手，实现“零垫资、学术引领进院”',
+          rwrSubtitle: '以呼吸用药与氧疗干预 RWR 为抓手，实现“伦理前置、零垫资、学术引领进院”',
           rwrSteps: [
-            { title: '合规立项与建库', desc: '协助科室完成伦理审批与专病库基线配置，院方与玖如泰零硬件垫资。' },
+            { title: '伦理前置与建库', desc: '协助科室完成院内伦理审批与最小必要数据边界备案，零硬件垫资。' },
             { title: '院内与特检对齐', desc: '诊疗流水 + 贝昂得 15189 检验指标按时间轴自动结构化入库。' },
             { title: 'RWR 疗效评价', desc: '对比规范药械治疗对年急性加重次数及住院天数的真实改善收益。' },
             { title: '学术反哺进院', desc: '联合产出临床数据报告，稳固核心代理品规在科室的长期排他粘性。' }
@@ -1584,7 +1401,7 @@
             '心电、超声及冠脉影像与检验指标分散在不同系统，难以直接开展多模态联合建模。',
             '科室急需建立区域示范性心血管专病库，支撑重点专科评估与临床课题申报。'
           ],
-          roi: '深度绑定心内科日常刚需慢病化药与心血管高值耗材，用科研数据服务替代恶性返利与纯降价。',
+          roi: '深度绑定心内科日常刚需慢病化药与心血管高值耗材，用科研数据服务替代纯降价博弈。',
           collab: [
             { role: '玖如泰医药', badge: '渠道准入与供货', desc: '深耕心内科降压/调脂/抗凝核心用药及高值配套耗材 B2B 供应链。', lead: true },
             { role: '每日互动 · 全诊通', badge: '医疗数据底座', desc: '打通非结构化病历提取与影像报告核心参数结构化整理。', lead: false },
@@ -1593,7 +1410,7 @@
           ],
           rwrSubtitle: '围绕长期心血管用药方案，建立可量化、可追踪的真实世界安全与疗效档案',
           rwrSteps: [
-            { title: '研究方案共创', desc: '聚焦心内科高危分层痛点，明确降压/调脂真实世界评价终点。' },
+            { title: '伦理与方案共创', desc: '聚焦心内科高危分层痛点，完成伦理立项与评价终点确认。' },
             { title: '多源特征归集', desc: '影像关键参数、贝昂得精准检验与用药记录自动时间轴对齐。' },
             { title: '效价比评估', desc: '客观呈现不同联合用药方案在本地人群中的真实达标率收益。' },
             { title: '区域学术输出', desc: '助力学科带头人发布区域临床数据成果，带动核心代理药物放量。' }
@@ -1619,7 +1436,7 @@
           ],
           rwrSubtitle: '以“伴随检验质控 + 真实世界疗效追踪”提升重点代理特药的临床学术认可度',
           rwrSteps: [
-            { title: '明确科学问题', desc: '聚焦特定药物在本地患者中的缓解率、生活质量改善与安全边界。' },
+            { title: '伦理备案与立项', desc: '聚焦特定药物在本地患者中的缓解率、生活质量改善与安全边界。' },
             { title: '伴随检测接入', desc: '联合贝昂得建立统一检测与样本流转标准，保证基线数据可比性。' },
             { title: '动态疗效追踪', desc: '持续追踪随访节点指标，自动化生成不良反应信号与疗效曲线。' },
             { title: '专科品牌共建', desc: '助力科室产出 RWR 论文与科研课题，深化药械战略协同关系。' }
@@ -1653,9 +1470,10 @@
         }
       ];
 
-      /* ================= 全局状态 ================= */
+      /* ================= 状态 ================= */
       const state = {
         selectedInqId: B2B_INQUIRIES[0].id,
+        buyerBlockedMap: {},
         p1TextMap: {
           'inq-1': B2B_INQUIRIES[0].rawMsg,
           'inq-2': B2B_INQUIRIES[1].rawMsg,
@@ -1668,12 +1486,11 @@
 
         selectedDocId: GSP_DOCS[0].id,
         verifiedDocs: {},
-        archivedDocs: {},
-        alertedDocs: {},
+        signedDocs: {},      // docId -> { time, actionLabel }
         ledgerCount: 14,
         ledgerEntries: [
-          { no: '#GSP-202614', time: '11:08:42', name: '无菌一次性使用采血针（批号 CX-2610）', code: '国械注准 20223140881', status: '合规放行', type: 'green' },
-          { no: '#GSP-202613', time: '10:26:15', name: '压缩雾化吸入器（5 台出库 UDI 清点）', code: '06971234560912', status: 'UDI 账实相符', type: 'green' }
+          { no: '#AUD-202614', time: '11:08:42', name: '无菌一次性采血针（批号 CX-2610）', code: '国械注准 20223140881', role: '初筛：质管员 / 签批：质量负责人', status: '双签批放行', type: 'green' },
+          { no: '#AUD-202613', time: '10:26:15', name: '压缩雾化吸入器（5 台出库 UDI）', code: '06971234560912', role: '初筛：仓储员 / 签批：质量负责人', status: 'UDI 传码放行', type: 'green' }
         ],
 
         selectedSkuId: FORECAST_SKUS[0].id,
@@ -1681,7 +1498,7 @@
         selectedDeptId: DEPTS[0].id
       };
 
-      /* ================= 工具函数 ================= */
+      /* ================= 工具 ================= */
       let noticeTimer = null;
       function showNotice(msg) {
         const host = document.getElementById('notice-host');
@@ -1691,7 +1508,7 @@
         pill.className = 'notice-pill';
         pill.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>' + escapeHtml(msg) + '</span>';
         host.appendChild(pill);
-        noticeTimer = setTimeout(() => { host.innerHTML = ''; }, 2600);
+        noticeTimer = setTimeout(() => { host.innerHTML = ''; }, 2400);
       }
 
       function escapeHtml(str) {
@@ -1707,7 +1524,7 @@
         return [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, '0')).join(':');
       }
 
-      /* ================= 顶部 4 分段切换 ================= */
+      /* ================= 4 分段切换 ================= */
       document.querySelectorAll('.seg-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-scene');
@@ -1722,14 +1539,13 @@
         });
       });
 
-      /* ================= 原型 1：真实解析文本提取数量与品类 ================= */
+      /* ================= 原型 1：B2B 智能配单（含购货单位资质前置门禁） ================= */
       function parseInquiryText(text) {
         const matched = [];
         SKU_CATALOG.forEach((sku) => {
           const hit = sku.keywords.some((kw) => text.includes(kw));
           if (hit) {
             let qty = sku.defaultQty;
-            // 尝试抓取关键词前后的数字
             for (const kw of sku.keywords) {
               const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
               const re1 = new RegExp('(\\d+)\\s*[台套盒支瓶]*[^，。；\\n]{0,10}' + escaped);
@@ -1744,22 +1560,15 @@
                 break;
               }
             }
-            matched.push({
-              ...sku,
-              qty: qty,
-              subtotal: +(qty * sku.price).toFixed(2)
-            });
+            matched.push({ ...sku, qty: qty, subtotal: +(qty * sku.price).toFixed(2) });
           }
         });
-
         if (matched.length === 0) {
-          // 兜底匹配两项常备品
-          const fallback = [SKU_CATALOG[0], SKU_CATALOG[2]].map((sku) => ({
+          return [SKU_CATALOG[0], SKU_CATALOG[2]].map((sku) => ({
             ...sku,
             qty: sku.defaultQty,
             subtotal: +(sku.defaultQty * sku.price).toFixed(2)
           }));
-          return fallback;
         }
         return matched;
       }
@@ -1769,13 +1578,14 @@
         host.innerHTML = B2B_INQUIRIES.map((inq) => {
           const isActive = inq.id === state.selectedInqId;
           const parsed = !!state.p1Results[inq.id];
+          const blocked = !!state.buyerBlockedMap[inq.id];
           return `
             <button type="button" class="select-item ${isActive ? 'active' : ''}" data-inq-id="${inq.id}">
               <div class="select-item-name">${escapeHtml(inq.title)}</div>
               <div class="select-item-snippet">${escapeHtml(inq.sub)}</div>
               <div class="select-item-meta">
-                <span class="status-tag status-${inq.statusType}">${escapeHtml(inq.tag)}</span>
-                ${parsed ? '<span style="font-size:11.5px;color:var(--teal);font-weight:600;">✓ 已配单</span>' : ''}
+                <span class="status-tag status-${blocked ? 'red' : inq.statusType}">${blocked ? '购货资质拦截' : escapeHtml(inq.tag)}</span>
+                ${parsed && !blocked ? '<span style="color:var(--teal);font-weight:600;">✓ 已配单</span>' : ''}
               </div>
             </button>
           `;
@@ -1792,6 +1602,7 @@
 
       function renderP1Detail() {
         const inq = B2B_INQUIRIES.find((i) => i.id === state.selectedInqId);
+        const isBlocked = !!state.buyerBlockedMap[inq.id];
         const rows = state.p1Results[inq.id];
         const quotedAt = state.p1Quoted[inq.id];
         const scheduledAt = state.p1Scheduled[inq.id];
@@ -1801,27 +1612,60 @@
         document.getElementById('p1-sender-meta').textContent = inq.senderMeta;
         document.getElementById('p1-raw-input').value = state.p1TextMap[inq.id] || inq.rawMsg;
 
+        const gateBar = document.getElementById('p1-buyer-gate');
+        if (isBlocked) {
+          gateBar.className = 'buyer-gate-bar blocked';
+          gateBar.innerHTML = `
+            <div><strong>GSP 购货单位拦截：</strong>模拟检出该购货方《执业许可证》超诊疗范围或授权委托书过期，系统按规<strong>禁止开单配货</strong>！</div>
+            <button type="button" class="btn btn-sm" id="btn-toggle-buyer-gate">恢复购货资质有效</button>
+          `;
+        } else {
+          gateBar.className = 'buyer-gate-bar';
+          gateBar.innerHTML = `
+            <div><strong>GSP 购货单位前置通过：</strong>${escapeHtml(inq.buyerLicense)}</div>
+            <button type="button" class="btn btn-sm" id="btn-toggle-buyer-gate">模拟购货资质超范围拦截</button>
+          `;
+        }
+
+        document.getElementById('btn-toggle-buyer-gate').addEventListener('click', () => {
+          state.buyerBlockedMap[inq.id] = !isBlocked;
+          renderP1List();
+          renderP1Detail();
+          showNotice(state.buyerBlockedMap[inq.id] ? '已触发 GSP 购货单位资质阻断：禁止开单' : '已恢复购货单位合法资质核验通过');
+        });
+
         const badge = document.getElementById('p1-status-badge');
-        badge.className = 'status-tag ' + (rows ? 'status-green' : 'status-teal');
-        badge.textContent = rows ? '已生成商业配单' : '待 AI 解析';
+        badge.className = 'status-tag ' + (isBlocked ? 'status-red' : (rows ? 'status-green' : 'status-teal'));
+        badge.textContent = isBlocked ? '资质拦截 · 禁开单' : (rows ? '已生成合规配单' : '待 AI 解析');
 
         const runBtn = document.getElementById('btn-run-p1');
         const hint = document.getElementById('p1-parse-hint');
         const area = document.getElementById('p1-result-area');
 
+        if (isBlocked) {
+          runBtn.disabled = true;
+          hint.textContent = 'GSP 强约束：购货单位首营资质未通过，配单与出库锁死，不可越权开票。';
+          area.innerHTML = `
+            <div class="conclusion-banner red">
+              <strong>药监 GSP 购货审核拦截提示：</strong>依据《药品经营质量管理规范》，向不具备合法资质或超范围经营的单位销售药械属于违规红线。请先通知业务员补齐有效《医疗机构执业许可证》及采购授权书，经质量负责人审核后再开单。
+            </div>
+          `;
+          return;
+        }
+
+        runBtn.disabled = false;
+
         if (!rows) {
-          hint.textContent = '可现场修改上方询价文本后，点击「AI 智能解析并配单」体验 0.6 秒目录匹配';
-          runBtn.disabled = false;
+          hint.textContent = '购货资质核验已通过，可改字后点击「AI 智能解析并配单」体验 0.6 秒目录与多码匹配';
           runBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/></svg><span>AI 智能解析并配单</span>';
           area.innerHTML = `
-            <div style="background:var(--surface-subtle);border:1px dashed var(--border-strong);border-radius:10px;padding:24px 16px;text-align:center;color:var(--text-muted);font-size:13px;">
-              尚未解析该询价。点击上方 <strong style="color:var(--navy);">「AI 智能解析并配单」</strong>，自动拆解品规、效期批号与挂网参考报价。
+            <div style="background:var(--surface-subtle);border:1px dashed var(--border-strong);border-radius:10px;padding:22px 16px;text-align:center;color:var(--text-muted);font-size:13px;">
+              尚未解析该询价。点击上方 <strong style="color:var(--navy);">「AI 智能解析并配单」</strong>，自动拆解品规、宁夏多码映射与追溯传码要求。
             </div>
           `;
         } else {
           const totalAmount = rows.reduce((acc, r) => acc + r.subtotal, 0);
-          hint.textContent = '已完成非结构化询价解析、批号效期核验与参考报价汇总（耗时 0.6s）';
-          runBtn.disabled = false;
+          hint.textContent = '已完成购货资格校验、品规匹配、宁夏多码映射与参考报价生成（0.6s）';
           runBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>重新解析配单</span>';
 
           area.innerHTML = `
@@ -1829,11 +1673,11 @@
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>匹配目录品规 / 厂家与包装</th>
+                    <th>匹配目录品规 / 宁夏多码映射</th>
                     <th>数量</th>
                     <th>挂网参考价</th>
                     <th>小计（元）</th>
-                    <th>银川仓库存与合规随货</th>
+                    <th>库存与追溯码/UDI 传码要求</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1841,14 +1685,14 @@
                     <tr>
                       <td>
                         <div style="font-weight:650;color:var(--navy);">${escapeHtml(r.match)}</div>
-                        <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(r.mfr)} · ${escapeHtml(r.pack)}</div>
+                        <div style="font-size:11px;color:var(--teal);margin-top:2px;">${escapeHtml(r.nxCode)}</div>
                       </td>
                       <td style="white-space:nowrap;font-weight:650;color:var(--navy);">${r.qty} ${escapeHtml(r.unit)}</td>
                       <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">¥${r.price.toFixed(2)}</td>
                       <td style="white-space:nowrap;font-weight:650;color:var(--navy);font-variant-numeric:tabular-nums;">¥${r.subtotal.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</td>
                       <td>
                         <span class="status-tag status-${r.status}" style="margin-bottom:3px;">${escapeHtml(r.stock)}</span>
-                        <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(r.batch)} · ${escapeHtml(r.compliance)}</div>
+                        <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(r.traceRule)}</div>
                       </td>
                     </tr>
                   `).join('')}
@@ -1858,9 +1702,7 @@
 
             <div class="order-summary-bar">
               <div>
-                <span style="color:var(--text-muted);">匹配品规：</span><strong style="color:var(--navy);">${rows.length} 项</strong>
-                <span style="margin:0 8px;color:var(--border-strong);">|</span>
-                <span style="color:var(--text-muted);">随货资质：</span><strong style="color:var(--green);">首营电子包 &amp; 药检单自动关联</strong>
+                <span style="color:var(--text-muted);">合规随货：</span><strong style="color:var(--green);">购货资质有效 · 电子首营 &amp; 双码流向自动关联</strong>
               </div>
               <div>
                 <span style="color:var(--text-muted);">挂网参考合计：</span>
@@ -1870,10 +1712,10 @@
 
             <div class="btn-row">
               <button type="button" class="btn ${quotedAt ? 'btn-done' : 'btn-primary'}" id="btn-p1-quote">
-                ${quotedAt ? '✓ 已生成并复制响应报价单（' + quotedAt + '）' : '一键生成客户确认报价单'}
+                ${quotedAt ? '✓ 已生成合规响应报价单（' + quotedAt + '）' : '一键生成客户确认报价单'}
               </button>
               <button type="button" class="btn ${scheduledAt ? 'btn-done' : 'btn-teal'}" id="btn-p1-dispatch">
-                ${scheduledAt ? '✓ 已锁定今日班车排期（' + scheduledAt + '）' : '同步锁定银川仓出库排期'}
+                ${scheduledAt ? '✓ 已锁定扫码复核出库队列（' + scheduledAt + '）' : '同步锁定扫码复核出库'}
               </button>
             </div>
           `;
@@ -1884,13 +1726,13 @@
               document.getElementById('b2b-order-count').textContent = state.p1OrderCount + ' 单';
             }
             state.p1Quoted[inq.id] = nowTimeStr();
-            showNotice('已生成机构响应报价单（含参考价与批号效期）');
+            showNotice('已生成机构响应报价单（含多码映射与随货合规标识）');
             renderP1Detail();
           });
 
           document.getElementById('btn-p1-dispatch').addEventListener('click', () => {
             state.p1Scheduled[inq.id] = nowTimeStr();
-            showNotice('已同步锁定银川仓分拣及当日宁夏干线班车排期');
+            showNotice('已推送银川仓扫码复核出库（出库必扫 UDI/药品追溯码）');
             renderP1Detail();
           });
         }
@@ -1902,6 +1744,7 @@
 
       document.getElementById('btn-run-p1').addEventListener('click', () => {
         const inq = B2B_INQUIRIES.find((i) => i.id === state.selectedInqId);
+        if (state.buyerBlockedMap[inq.id]) return;
         const text = document.getElementById('p1-raw-input').value.trim() || inq.rawMsg;
         state.p1TextMap[inq.id] = text;
 
@@ -1912,7 +1755,7 @@
         btn.disabled = true;
         track.classList.add('active');
         fill.style.width = '0%';
-        document.getElementById('p1-parse-hint').textContent = '正在提取关键词、匹配件装规格并核对银川仓库存批号...';
+        document.getElementById('p1-parse-hint').textContent = '正在核验购货方授权范围、匹配宁夏多码目录并锁定库存...';
 
         requestAnimationFrame(() => { fill.style.width = '100%'; });
 
@@ -1928,34 +1771,34 @@
         }, 600);
       });
 
-      /* ================= 原型 2：UDI 视觉框 & GSP 电子台账 ================= */
+      /* ================= 原型 2：药械双码追溯 + 质量负责人双签批 ================= */
       function buildDocVisualHtml(doc) {
         let topBanner = '';
         if (doc.visualMode === 'udi') {
+          const isAlert = doc.codeType === 'trace-alert';
           topBanner = `
             <div class="udi-visual-box">
               <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#94A3B8;margin-bottom:6px;">
-                <span>仓库视觉终端 · GS1/UDI 自动定位解码</span>
-                <span style="color:#2DD4BF;">置信度 99.6%</span>
+                <span>${isAlert ? '药监追溯码核对终端 · 异常流向触发' : '仓库视觉终端 · GS1/UDI 自动定位解码'}</span>
+                <span style="color:${isAlert ? '#F87171' : '#2DD4BF'};">${isAlert ? '警报：码重复/断链' : '置信度 99.6%'}</span>
               </div>
-              <div class="udi-scan-frame">
-                <svg width="56" height="56" viewBox="0 0 56 56" style="flex-shrink:0;background:#fff;border-radius:5px;padding:4px;" role="img" aria-label="GS1 DataMatrix 二维码示例">
-                  <rect x="4" y="4" width="12" height="12" fill="#0F172A"/>
+              <div class="udi-scan-frame ${isAlert ? 'alert-frame' : ''}">
+                <svg width="54" height="54" viewBox="0 0 56 56" style="flex-shrink:0;background:#fff;border-radius:5px;padding:4px;" role="img" aria-label="追溯码识别示例">
+                  <rect x="4" y="4" width="12" height="12" fill="${isAlert ? '#B91C1C' : '#0F172A'}"/>
                   <rect x="20" y="4" width="6" height="6" fill="#0F172A"/>
                   <rect x="30" y="4" width="6" height="12" fill="#0F172A"/>
-                  <rect x="40" y="4" width="12" height="12" fill="#0F172A"/>
+                  <rect x="40" y="4" width="12" height="12" fill="${isAlert ? '#B91C1C' : '#0F172A'}"/>
                   <rect x="4" y="20" width="6" height="14" fill="#0F172A"/>
                   <rect x="14" y="20" width="12" height="6" fill="#0F172A"/>
-                  <rect x="30" y="22" width="10" height="10" fill="#0F172A"/>
+                  <rect x="30" y="22" width="10" height="10" fill="${isAlert ? '#B91C1C' : '#0F172A'}"/>
                   <rect x="44" y="20" width="8" height="16" fill="#0F172A"/>
-                  <rect x="4" y="40" width="12" height="12" fill="#0F172A"/>
+                  <rect x="4" y="40" width="12" height="12" fill="${isAlert ? '#B91C1C' : '#0F172A'}"/>
                   <rect x="20" y="34" width="8" height="18" fill="#0F172A"/>
                   <rect x="34" y="38" width="18" height="14" fill="#0F172A"/>
                 </svg>
                 <div style="min-width:0;font-size:11px;line-height:1.45;">
-                  <div><span style="color:#2DD4BF;font-weight:700;">(01)</span> ${escapeHtml(doc.udiDi)}</div>
-                  <div style="word-break:break-all;"><span style="color:#2DD4BF;font-weight:700;">(17)(10)(21)</span> ${escapeHtml(doc.udiPi)}</div>
-                  <div style="color:#94A3B8;margin-top:2px;">已自动拆分 GTIN · 效期 · 批号 · 序列号</div>
+                  <div style="word-break:break-all;"><span style="color:${isAlert ? '#FCA5A5' : '#2DD4BF'};font-weight:700;">${isAlert ? 'TRACE' : '(01)'}</span> ${escapeHtml(doc.udiDi)}</div>
+                  <div style="word-break:break-all;color:${isAlert ? '#FECACA' : '#E2E8F0'};">${escapeHtml(doc.udiPi)}</div>
                 </div>
               </div>
             </div>
@@ -1987,13 +1830,13 @@
         container.innerHTML = GSP_DOCS.map((doc) => {
           const isActive = doc.id === state.selectedDocId;
           const isVerified = !!state.verifiedDocs[doc.id];
-          const isArchived = !!state.archivedDocs[doc.id];
+          const signed = state.signedDocs[doc.id];
           return `
             <button type="button" class="select-item ${isActive ? 'active' : ''}" data-doc-id="${doc.id}">
               <div class="select-item-name">${escapeHtml(doc.title)}</div>
               <div class="select-item-meta">
                 <span class="status-tag status-${doc.statusType}">${escapeHtml(doc.shortTag)}</span>
-                ${(isVerified || isArchived) ? `<span style="color:var(--teal);font-weight:600;">${isVerified ? '✓ 已核验' : ''}${isArchived ? ' · 已入台账' : ''}</span>` : ''}
+                ${signed ? `<span style="color:var(--teal);font-weight:600;">✓ 质量负责人已签批</span>` : (isVerified ? '<span style="color:var(--amber);font-weight:600;">待质量负责人签批</span>' : '')}
               </div>
             </button>
           `;
@@ -2014,7 +1857,8 @@
             <td style="font-weight:650;color:var(--navy);white-space:nowrap;">${escapeHtml(row.no)}</td>
             <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">${escapeHtml(row.time)}</td>
             <td>${escapeHtml(row.name)}</td>
-            <td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;">${escapeHtml(row.code)}</td>
+            <td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;">${escapeHtml(row.code)}</td>
+            <td style="font-size:11.5px;">${escapeHtml(row.role)}</td>
             <td><span class="status-tag status-${row.type}">${escapeHtml(row.status)}</span></td>
           </tr>
         `).join('');
@@ -2023,13 +1867,12 @@
       function renderGspDetail() {
         const doc = GSP_DOCS.find((d) => d.id === state.selectedDocId);
         const isVerified = !!state.verifiedDocs[doc.id];
-        const isArchived = !!state.archivedDocs[doc.id];
-        const isAlerted = !!state.alertedDocs[doc.id];
+        const signed = state.signedDocs[doc.id];
 
         document.getElementById('gsp-active-heading').textContent = doc.title;
         const badge = document.getElementById('gsp-active-badge');
-        badge.className = 'status-tag ' + (isVerified ? 'status-' + doc.statusType : 'status-teal');
-        badge.textContent = isVerified ? doc.statusLabel : '待 AI 核验';
+        badge.className = 'status-tag ' + (signed ? (doc.isRiskBlock ? 'status-red' : 'status-green') : (isVerified ? 'status-' + doc.statusType : 'status-teal'));
+        badge.textContent = signed ? signed.actionLabel : (isVerified ? doc.statusLabel : '待 AI 辅助初筛');
 
         document.getElementById('doc-visual-top').innerHTML = buildDocVisualHtml(doc);
 
@@ -2045,79 +1888,82 @@
         const runBtn = document.getElementById('btn-run-verify');
 
         if (!isVerified) {
-          subHint.textContent = '点击「一键智能核验」执行 UDI 解码、效期红线与签章校验';
+          subHint.textContent = '第 1 步：由仓储/质管员点击「AI 辅助初筛」，核验双码与 GSP 规则';
           runBtn.disabled = false;
-          runBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/></svg><span>一键智能核验</span>';
+          runBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/></svg><span>AI 辅助初筛</span>';
           resultArea.innerHTML = `
             <div style="background:#FFFFFF;border:1px dashed var(--border-strong);border-radius:9px;padding:24px 16px;text-align:center;color:var(--text-muted);font-size:13px;">
-              点击上方 <strong style="color:var(--navy);">「一键智能核验」</strong>，实时演示视觉清点与 GSP 事中风控规则校验。
+              点击上方 <strong style="color:var(--navy);">「AI 辅助初筛」</strong>，实时演示 UDI/追溯码校验、异常锁库拦截及质量负责人双签批流。
             </div>
           `;
         } else {
-          subHint.textContent = '已完成图像解析、编码比对与 GSP 规则校验（耗时 0.8s）';
+          subHint.textContent = '已完成 AI 初筛（0.8s），现进入「质量负责人电子签批」合规门禁';
           runBtn.disabled = false;
-          runBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>重新核验</span>';
+          runBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>重新初筛</span>';
+
+          const signBtnLabel = doc.isRiskBlock
+            ? '质量负责人签批：确认锁库隔离并退回处置'
+            : '质量负责人电子签批：准予入库并归档台账';
 
           resultArea.innerHTML = `
             <div class="extract-grid">
               <div class="extract-cell">
-                <div class="extract-label">核心标识 / 证号</div>
+                <div class="extract-label">核心标识 / 追溯码</div>
                 <div class="extract-val">${escapeHtml(doc.extracted.regNo)}</div>
               </div>
               <div class="extract-cell">
-                <div class="extract-label">批号与检验状态</div>
+                <div class="extract-label">批号与核查结果</div>
                 <div class="extract-val">${escapeHtml(doc.extracted.batchNo)}</div>
               </div>
               <div class="extract-cell full">
-                <div class="extract-label">效期与账实比对</div>
+                <div class="extract-label">效期与多码/流向状态</div>
                 <div class="extract-val">${escapeHtml(doc.extracted.expiry)}</div>
-              </div>
-              <div class="extract-cell full">
-                <div class="extract-label">AI 建议处置动作</div>
-                <div class="extract-val" style="font-weight:500;color:var(--text-secondary);line-height:1.5;">${escapeHtml(doc.extracted.action)}</div>
               </div>
             </div>
 
             <div class="conclusion-banner ${doc.statusType}">
-              <strong>核验结论（${escapeHtml(doc.statusLabel)}）：</strong>${escapeHtml(doc.extracted.compliance)}
+              <strong>AI 初筛意见（非最终放行）：</strong>${escapeHtml(doc.extracted.compliance)}
             </div>
 
-            <div class="btn-row">
-              <button type="button" class="btn ${isArchived ? 'btn-done' : 'btn-primary'}" id="btn-archive-gsp">
-                ${isArchived ? '✓ 已归档至下方 GSP 台账' : '归档 GSP 台账'}
-              </button>
-              <button type="button" class="btn ${isAlerted ? 'btn-done' : 'btn-teal'}" id="btn-push-alert">
-                ${isAlerted ? '✓ 已推送协同预警' : '推送临期/补正通知'}
-              </button>
+            <div class="approval-gate">
+              <div class="approval-gate-head">
+                <span>第 2 步：质量负责人合规签批门禁（权限隔离）</span>
+                <span class="status-tag ${signed ? (doc.isRiskBlock ? 'status-red' : 'status-green') : 'status-amber'}">
+                  ${signed ? '已签批留痕 · ' + signed.time : '等待质量负责人签批'}
+                </span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">${escapeHtml(doc.extracted.action)}</div>
+              <div class="btn-row" style="margin-top:10px;">
+                <button type="button" class="btn ${signed ? 'btn-done' : (doc.isRiskBlock ? 'btn-danger' : 'btn-teal')}" id="btn-qm-sign" style="width:100%;">
+                  ${signed ? '✓ 已由质量负责人签批写入不可篡改审计日志（' + signed.time + '）' : signBtnLabel}
+                </button>
+              </div>
             </div>
           `;
 
-          document.getElementById('btn-archive-gsp').addEventListener('click', () => {
-            if (!state.archivedDocs[doc.id]) {
-              state.archivedDocs[doc.id] = true;
+          document.getElementById('btn-qm-sign').addEventListener('click', () => {
+            if (!state.signedDocs[doc.id]) {
+              const t = nowTimeStr();
+              const actionLabel = doc.isRiskBlock ? '已锁库/退回补正（质管签批）' : '双签批放行入库';
+              state.signedDocs[doc.id] = { time: t, actionLabel };
               state.ledgerCount += 1;
               document.getElementById('gsp-ledger-count').textContent = state.ledgerCount + ' 份';
               state.ledgerEntries.unshift({
-                no: '#GSP-' + (202600 + state.ledgerCount),
-                time: nowTimeStr(),
+                no: '#AUD-' + (202600 + state.ledgerCount),
+                time: t,
                 name: doc.title,
                 code: doc.extracted.regNo,
-                status: doc.statusLabel,
-                type: doc.statusType
+                role: '初筛：质管员 / 签批：质量负责人',
+                status: actionLabel,
+                type: doc.isRiskBlock ? 'red' : 'green'
               });
               renderGspLedger();
               renderGspList();
               renderGspDetail();
-              showNotice('已写入下方 GSP 电子台账，迎检可一键调阅');
+              showNotice(doc.isRiskBlock ? '质量负责人已签批锁库隔离，并写入审计追踪日志' : '质量负责人已电子签批放行，并写入 GSP 审计台账');
             } else {
-              showNotice('该单据已存在于下方 GSP 电子台账');
+              showNotice('该单据已完成质量负责人签批并写入审计日志');
             }
-          });
-
-          document.getElementById('btn-push-alert').addEventListener('click', () => {
-            state.alertedDocs[doc.id] = true;
-            renderGspDetail();
-            showNotice('已推送临期/补正通知至质管与采购协同队列');
           });
         }
       }
@@ -2133,7 +1979,7 @@
         sheet.classList.add('scanning');
         track.classList.add('active');
         fill.style.width = '0%';
-        document.getElementById('verify-sub-hint').textContent = '正在执行 UDI 解码、证照提取与 GSP 规则比对...';
+        document.getElementById('verify-sub-hint').textContent = '正在执行 UDI/药品追溯码核验、电子签章校验与 GSP 规则比对...';
 
         requestAnimationFrame(() => { fill.style.width = '100%'; });
 
@@ -2144,11 +1990,11 @@
           state.verifiedDocs[doc.id] = true;
           renderGspList();
           renderGspDetail();
-          showNotice('核验完成（0.8s）：' + doc.statusLabel);
+          showNotice('AI 辅助初筛完成（0.8s），请由质量负责人签批处置');
         }, 800);
       });
 
-      /* ================= 原型 3：双图表联动 + 补货调拨可执行表 ================= */
+      /* ================= 原型 3：双图表联动 + FEFO ================= */
       function renderForecastBars() {
         const w = 640;
         const h = 218;
@@ -2258,7 +2104,6 @@
 
       function renderAlertCards() {
         const alertSkus = FORECAST_SKUS.filter((s) => s.flag === 'warn' || s.flag === 'urgent');
-        // 排成：2 近效期 + 1 即将断货
         const ordered = [alertSkus[1], alertSkus[2], alertSkus[0]];
         document.getElementById('alert-sku-stack').innerHTML = ordered.map((s) => {
           const isSel = s.id === state.selectedSkuId;
@@ -2298,7 +2143,7 @@
                     <th>动作类型</th>
                     <th>品名与批号</th>
                     <th>建议数量</th>
-                    <th>目标流向 / 现金流护航效果</th>
+                    <th>GSP 效期与先进先出规则</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2306,29 +2151,29 @@
                     <td><span class="status-tag status-red">紧急补货</span></td>
                     <td><strong>甲/乙流及新冠三联抗原盒</strong><div style="font-size:11px;color:var(--text-muted);">冷链直发入银川仓</div></td>
                     <td style="font-weight:700;color:var(--navy);white-space:nowrap;">+ 380 盒</td>
-                    <td>覆盖未来 30 天基层门诊峰值，避免第 9 天断货丢单</td>
+                    <td>入库必核验批签发及冷链温度记录，防第 9 天断货</td>
                   </tr>
                   <tr>
-                    <td><span class="status-tag status-amber">近效期消化</span></td>
+                    <td><span class="status-tag status-amber">FEFO 消化</span></td>
                     <td><strong>成人标准血压计袖带耗材</strong><div style="font-size:11px;color:var(--text-muted);">批号 XQ-202504（余效 78 天）</div></td>
                     <td style="font-weight:700;color:var(--navy);white-space:nowrap;">打包 180 套</td>
-                    <td>随银川/石嘴山基层卫生院体征设备订单优先出库，防止资金沉淀</td>
+                    <td>未触及 60 天禁发锁库红线，按 FEFO 随设备单优先出库</td>
                   </tr>
                   <tr>
                     <td><span class="status-tag status-amber">院际调拨</span></td>
                     <td><strong>单人份生化质控配套管</strong><div style="font-size:11px;color:var(--text-muted);">批号 SH-202506（余效 92 天）</div></td>
                     <td style="font-weight:700;color:var(--navy);white-space:nowrap;">调拨 240 支</td>
-                    <td>从滞缓库位调拨至石嘴山高周转县域医院检验科，缩短周转周期</td>
+                    <td>合规效期窗内调拨至石嘴山高周转院区，杜绝超期沉淀</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
         `;
-        showNotice('已生成可执行调拨与补货任务表');
+        showNotice('已生成符合 GSP 效期红线与 FEFO 规则的调拨补货表');
       });
 
-      /* ================= 原型 4：三甲科室 RWR ================= */
+      /* ================= 原型 4 ================= */
       function renderDeptGrid() {
         const host = document.getElementById('dept-grid');
         host.innerHTML = DEPTS.map((dept) => {
