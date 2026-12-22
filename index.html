@@ -1051,6 +1051,10 @@
     }
 
     @media (max-width: 640px) {
+      .masthead {
+        position: static;
+      }
+
       .masthead-inner {
         padding: 12px 14px;
         gap: 10px;
@@ -1872,10 +1876,10 @@
 
             <div class="btn-row">
               <button type="button" class="btn ${isQuoted ? 'btn-done' : 'btn-primary'}" id="btn-p1-quote">
-                ${isQuoted ? '✓ 已生成客户确认报价单（' + isQuoted + '）' : '一键生成客户确认报价单'}
+                ${isQuoted ? '✓ 已生成客户确认报价单（' + state.p1Quoted[inq.id] + '）' : '一键生成客户确认报价单'}
               </button>
               <button type="button" class="btn ${isScheduled ? 'btn-done' : 'btn-teal'}" id="btn-p1-dispatch">
-                ${isScheduled ? '✓ 已锁定今日物流出库排期（' + isScheduled + '）' : '同步锁定物流出库排期'}
+                ${isScheduled ? '✓ 已锁定今日物流出库排期（' + state.p1Scheduled[inq.id] + '）' : '同步锁定物流出库排期'}
               </button>
             </div>
           `;
